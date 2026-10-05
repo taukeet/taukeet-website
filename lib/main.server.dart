@@ -25,9 +25,10 @@ void main() {
   // [Document] renders the root document structure (<html>, <head> and <body>)
   // with the provided parameters and components.
   runApp(Document(
-    title: 'taukeet_website',
+    title: 'Taukeet - The Global Mosque Database',
     head: [
       link(href: 'styles.css', rel: 'stylesheet'),
+      link(href: 'images/logo.png', rel: 'icon', type: 'image/png'),
     ],
     body: App(),
   ));

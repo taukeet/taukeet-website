@@ -13,8 +13,11 @@ class Header extends StatelessComponent {
       div(classes: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8', [
         div(classes: 'flex justify-between h-20 items-center', [
           // Logo Area
-          div(classes: 'flex-shrink-0 flex items-center gap-2', [
-            a(href: '/', classes: 'text-3xl font-bold text-taukeet-primary tracking-tight hover:opacity-90', [text('Taukeet')])
+          div(classes: 'flex-shrink-0 flex items-center gap-3', [
+            a(href: '/', classes: 'flex items-center gap-3 hover:opacity-90 transition', [
+              img(src: 'images/logo.png', classes: 'h-10 w-10 object-contain', alt: 'Taukeet Logo'),
+              h1(classes: 'text-3xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')])
+            ])
           ]),
           
           // Desktop Navigation (hidden on mobile)

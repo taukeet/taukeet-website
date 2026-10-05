@@ -11,9 +11,12 @@ class Footer extends StatelessComponent {
     return footer(classes: 'bg-taukeet-dark-bg py-12', [
       div(classes: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8', [
         div(classes: 'flex flex-col md:flex-row justify-between items-center', [
-          div(classes: 'mb-6 md:mb-0 text-center md:text-left', [
-            h2(classes: 'text-2xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')]),
-            p(classes: 'mt-2 text-sm text-gray-400 max-w-xs', [
+          div(classes: 'mb-6 md:mb-0 text-center md:text-left flex flex-col items-center md:items-start', [
+            div(classes: 'flex items-center gap-3', [
+              img(src: 'images/logo.png', classes: 'h-8 w-8 object-contain', alt: 'Taukeet Logo'),
+              h2(classes: 'text-2xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')]),
+            ]),
+            p(classes: 'mt-3 text-sm text-gray-400 max-w-xs', [
               text('Connecting communities through accurate mosque locations and Jamaat timings.')
             ])
           ]),
