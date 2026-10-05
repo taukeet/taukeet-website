@@ -28,9 +28,9 @@ class Header extends StatelessComponent {
             htmlFor: 'mobile-menu-toggle', 
             classes: 'sm:hidden cursor-pointer p-2 flex flex-col space-y-1.5', 
             [
-              span(classes: 'block w-6 h-0.5 bg-gray-600 rounded'),
-              span(classes: 'block w-6 h-0.5 bg-gray-600 rounded'),
-              span(classes: 'block w-6 h-0.5 bg-gray-600 rounded'),
+              span([], classes: 'block w-6 h-0.5 bg-gray-600 rounded'),
+              span([], classes: 'block w-6 h-0.5 bg-gray-600 rounded'),
+              span([], classes: 'block w-6 h-0.5 bg-gray-600 rounded'),
             ]
           ),
         ])
