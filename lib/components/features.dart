@@ -23,7 +23,7 @@ class FeaturesSection extends StatelessComponent {
             // Feature 1
             _FeatureCard(
               title: 'Community Verified',
-              description: 'While we seed our map with open data, true accuracy comes from you. Locals can update and verify real-time Jamaat timings for their neighborhood mosque.',
+              description: 'While we seed our database with open data, true accuracy comes from you. Locals can update and verify real-time Jamaat timings for their neighborhood mosque.',
               icon: '👥',
             ),
             // Feature 2
