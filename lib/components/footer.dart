@@ -21,7 +21,7 @@ class Footer extends StatelessComponent {
           div(classes: 'flex space-x-6', [
             a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('Get the App')]),
             a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('GitHub')]),
-            a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('Privacy Policy')]),
+            a(href: '/privacy', classes: 'text-gray-400 hover:text-white transition-colors', [text('Privacy Policy')]),
           ])
         ]),
         

@@ -14,12 +14,12 @@ class Header extends StatelessComponent {
         div(classes: 'flex justify-between h-20 items-center', [
           // Logo Area
           div(classes: 'flex-shrink-0 flex items-center gap-2', [
-            h1(classes: 'text-3xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')])
+            a(href: '/', classes: 'text-3xl font-bold text-taukeet-primary tracking-tight hover:opacity-90', [text('Taukeet')])
           ]),
           
           // Desktop Navigation (hidden on mobile)
           div(classes: 'hidden sm:flex items-center space-x-6', [
-            a(href: '#mission', classes: 'text-gray-600 hover:text-taukeet-primary font-medium transition-colors', [text('Our Mission')]),
+            a(href: '/#mission', classes: 'text-gray-600 hover:text-taukeet-primary font-medium transition-colors', [text('Our Mission')]),
             a(href: '#', classes: 'bg-taukeet-primary text-white px-6 py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity shadow-sm', [text('Get the App')]),
           ]),
           
@@ -42,7 +42,7 @@ class Header extends StatelessComponent {
         classes: 'hidden peer-checked:block sm:hidden bg-taukeet-light-surface border-t border-gray-100 absolute w-full left-0 shadow-lg', 
         [
           div(classes: 'px-4 pt-2 pb-4 space-y-2', [
-            a(href: '#mission', classes: 'block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-taukeet-primary hover:bg-taukeet-secondary', [text('Our Mission')]),
+            a(href: '/#mission', classes: 'block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-taukeet-primary hover:bg-taukeet-secondary', [text('Our Mission')]),
             a(href: '#', classes: 'block px-3 py-3 rounded-md text-base font-bold text-taukeet-primary hover:bg-taukeet-secondary', [text('Get the App')]),
           ])
         ]
