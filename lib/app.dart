@@ -2,6 +2,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'components/header.dart';
 import 'components/hero.dart';
+import 'components/features.dart';
+import 'components/footer.dart';
 
 // The main component of your application.
 class App extends StatelessComponent {
@@ -13,8 +15,9 @@ class App extends StatelessComponent {
       const Header(),
       div(classes: 'flex-grow', [
         const HeroSection(),
-        // We will add more sections below (Mission, Features, etc.)
+        const FeaturesSection(),
       ]),
+      const Footer(),
     ]);
   }
 }

@@ -1,0 +1,39 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+
+class Footer extends StatelessComponent {
+  const Footer({super.key});
+
+  @override
+  Component build(BuildContext context) {
+    final currentYear = DateTime.now().year;
+    
+    return footer(classes: 'bg-taukeet-dark-bg py-12', [
+      div(classes: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8', [
+        div(classes: 'flex flex-col md:flex-row justify-between items-center', [
+          div(classes: 'mb-6 md:mb-0 text-center md:text-left', [
+            h2(classes: 'text-2xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')]),
+            p(classes: 'mt-2 text-sm text-gray-400 max-w-xs', [
+              text('Connecting communities through accurate mosque locations and Jamaat timings.')
+            ])
+          ]),
+          
+          div(classes: 'flex space-x-6', [
+            a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('Get the App')]),
+            a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('GitHub')]),
+            a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('Privacy Policy')]),
+          ])
+        ]),
+        
+        div(classes: 'mt-8 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center', [
+          p(classes: 'text-base text-gray-500', [
+            text('© $currentYear Taukeet. All rights reserved.')
+          ]),
+          p(classes: 'text-sm text-gray-600 mt-2 md:mt-0', [
+            text('Built with Jaspr & Tailwind CSS')
+          ])
+        ])
+      ])
+    ]);
+  }
+}
