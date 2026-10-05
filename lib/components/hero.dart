@@ -21,7 +21,7 @@ class HeroSection extends StatelessComponent {
           // a(href: '#', classes: 'px-6 py-3 sm:px-8 sm:py-4 border border-transparent text-base sm:text-lg font-medium rounded-xl text-white bg-taukeet-primary hover:opacity-90 shadow-md transition-all', [
           //   text('Download the App')
           // ]),
-          a(href: '#', classes: 'px-6 py-3 sm:px-8 sm:py-4 border-2 border-taukeet-primary text-base sm:text-lg font-medium rounded-xl text-taukeet-primary bg-transparent hover:bg-taukeet-primary hover:text-white shadow-sm transition-all', [
+          a(href: '#contribute', classes: 'px-6 py-3 sm:px-8 sm:py-4 border-2 border-taukeet-primary text-base sm:text-lg font-medium rounded-xl text-taukeet-primary bg-transparent hover:bg-taukeet-primary hover:text-white shadow-sm transition-all', [
             text('How to Contribute')
           ])
         ])

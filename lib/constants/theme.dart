@@ -20,8 +20,4 @@ List<StyleRule> get styles => [
     margin: .zero,
     fontFamily: const .list([FontFamily('Roboto'), FontFamilies.sansSerif]),
   ),
-  css('h1').styles(
-    margin: .unset,
-    fontSize: 4.rem,
-  ),
 ];
