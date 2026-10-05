@@ -2,6 +2,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 import 'pages/home.dart';
 import 'pages/privacy.dart';
+import 'pages/terms.dart';
 
 // The main component of your application.
 class App extends StatelessComponent {
@@ -20,6 +21,11 @@ class App extends StatelessComponent {
           path: '/privacy',
           title: 'Privacy Policy - Taukeet',
           builder: (context, state) => const Privacy(),
+        ),
+        Route(
+          path: '/terms',
+          title: 'Terms & Conditions - Taukeet',
+          builder: (context, state) => const Terms(),
         ),
       ],
     );
