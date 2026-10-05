@@ -27,7 +27,7 @@ void main() {
   runApp(Document(
     title: 'Taukeet - The Global Mosque Database',
     head: [
-      link(href: 'styles.css', rel: 'stylesheet'),
+      link(href: 'styles.css?v=2', rel: 'stylesheet'),
       link(href: 'images/logo.png', rel: 'icon', type: 'image/png'),
     ],
     body: App(),
