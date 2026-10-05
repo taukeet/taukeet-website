@@ -14,7 +14,7 @@ class ContributeSection extends StatelessComponent {
             text('Help us fill in the gaps')
           ]),
           p(classes: 'mt-4 max-w-2xl text-xl text-gray-500 mx-auto', [
-            text('Our initial data from public maps is just a starting point. We need locals like you to verify details and add real-time Jamaat schedules.')
+            text('Our initial data from public sources is just a starting point. We need locals to verify details and add real-time Jamaat schedules.')
           ])
         ]),
 
@@ -22,26 +22,26 @@ class ContributeSection extends StatelessComponent {
           // Step 1
           _StepCard(
             number: '1',
-            title: 'Create an Account',
-            description: 'Browsing the map is free and open to everyone! But to ensure data quality and prevent spam, we ask contributors to create a quick account.',
+            title: 'Find Nearby Mosques',
+            description: 'Taukeet uses your location to automatically show you a list of mosques in your immediate area. No need to scroll around a clunky map.',
           ),
           // Step 2
           _StepCard(
             number: '2',
-            title: 'Find or Add a Mosque',
-            description: 'Search the map for your local mosque. If our initial data missed it completely, you can drop a pin and add a brand new one to the database!',
+            title: 'Add What\'s Missing',
+            description: 'If your local mosque doesn\'t appear in the nearby list, you can add it to the database with a single tap to help seed our directory.',
           ),
           // Step 3
           _StepCard(
             number: '3',
-            title: 'Correct the Details',
-            description: 'Help us fix incomplete data. You can correct the mosque\'s name, update its exact address, and fine-tune its location on the map.',
+            title: 'Suggest Corrections',
+            description: 'Notice a wrong address, phone number, or spelling? Submit a proposal to update the mosque\'s details and keep the community informed.',
           ),
           // Step 4
           _StepCard(
             number: '4',
-            title: 'Update Jamaat Timings',
-            description: 'Add the 5 daily prayer timings and Jummah schedules so the entire neighborhood knows exactly when the congregation starts.',
+            title: 'Verify On-Site',
+            description: 'To ensure 100% trust, Jamaat timings can only be verified if your GPS confirms you are physically within 100 meters of the mosque!',
           ),
         ])
       ])
