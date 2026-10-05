@@ -16,7 +16,7 @@ class Header extends StatelessComponent {
           div(classes: 'flex-shrink-0 flex items-center gap-3', [
             a(href: '/', classes: 'flex items-center gap-3 hover:opacity-90 transition', [
               img(src: 'images/logo.png', classes: 'h-10 w-10 object-contain', alt: 'Taukeet Logo'),
-              h1(classes: 'text-3xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')])
+              h1(classes: 'text-2xl font-bold text-taukeet-primary tracking-tight', [text('Taukeet')])
             ])
           ]),
           
