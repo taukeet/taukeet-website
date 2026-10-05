@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-taukeet-primary: #6F5C3E;
+  --color-taukeet-secondary: #F0E7D8;
+  
+  --color-taukeet-dark-bg: #1A1A1A;
+  --color-taukeet-dark-surface: #2A2A2A;
+  --color-taukeet-dark-primary: #E4D2AE;
+  --color-taukeet-dark-on-primary: #3A342B;
+  
+  --color-taukeet-light-bg: #F5F5F5;
+  --color-taukeet-light-surface: #FFFFFF;
+}
