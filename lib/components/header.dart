@@ -23,7 +23,8 @@ class Header extends StatelessComponent {
           // Desktop Navigation (hidden on mobile)
           div(classes: 'hidden sm:flex items-center space-x-6', [
             a(href: '/#mission', classes: 'text-gray-600 hover:text-taukeet-primary font-medium transition-colors', [text('Our Mission')]),
-            a(href: '#', classes: 'bg-taukeet-primary text-white px-6 py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity shadow-sm', [text('Get the App')]),
+            // TODO: Uncomment when app is published
+            // a(href: '#', classes: 'bg-taukeet-primary text-white px-6 py-2.5 rounded-lg font-medium hover:opacity-90 transition-opacity shadow-sm', [text('Get the App')]),
           ]),
           
           // Hamburger Icon (Mobile only)
@@ -46,7 +47,8 @@ class Header extends StatelessComponent {
         [
           div(classes: 'px-4 pt-2 pb-4 space-y-2', [
             a(href: '/#mission', classes: 'block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-taukeet-primary hover:bg-taukeet-secondary', [text('Our Mission')]),
-            a(href: '#', classes: 'block px-3 py-3 rounded-md text-base font-bold text-taukeet-primary hover:bg-taukeet-secondary', [text('Get the App')]),
+            // TODO: Uncomment when app is published
+            // a(href: '#', classes: 'block px-3 py-3 rounded-md text-base font-bold text-taukeet-primary hover:bg-taukeet-secondary', [text('Get the App')]),
           ])
         ]
       )

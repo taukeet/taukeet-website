@@ -17,9 +17,10 @@ class HeroSection extends StatelessComponent {
           text('An independent, crowdsourced platform dedicated to mapping mosques and tracking real-time Jamaat timings around the world.')
         ]),
         div(classes: 'mt-10 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6', [
-          a(href: '#', classes: 'px-6 py-3 sm:px-8 sm:py-4 border border-transparent text-base sm:text-lg font-medium rounded-xl text-white bg-taukeet-primary hover:opacity-90 shadow-md transition-all', [
-            text('Download the App')
-          ]),
+          // TODO: Uncomment when app is published to the stores
+          // a(href: '#', classes: 'px-6 py-3 sm:px-8 sm:py-4 border border-transparent text-base sm:text-lg font-medium rounded-xl text-white bg-taukeet-primary hover:opacity-90 shadow-md transition-all', [
+          //   text('Download the App')
+          // ]),
           a(href: '#', classes: 'px-6 py-3 sm:px-8 sm:py-4 border-2 border-taukeet-primary text-base sm:text-lg font-medium rounded-xl text-taukeet-primary bg-transparent hover:bg-taukeet-primary hover:text-white shadow-sm transition-all', [
             text('How to Contribute')
           ])
