@@ -21,9 +21,10 @@ class Footer extends StatelessComponent {
             ])
           ]),
           
-          div(classes: 'flex space-x-6', [
+          div(classes: 'flex flex-wrap justify-center gap-6', [
             a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('Get the App')]),
-            a(href: '#', classes: 'text-gray-400 hover:text-white transition-colors', [text('GitHub')]),
+            a(href: 'https://github.com/taukeet', target: Target.blank, classes: 'text-gray-400 hover:text-white transition-colors', [text('GitHub')]),
+            a(href: 'mailto:support@taukeet.org', classes: 'text-gray-400 hover:text-white transition-colors', [text('Support')]),
             a(href: '/terms', classes: 'text-gray-400 hover:text-white transition-colors', [text('Terms & Conditions')]),
             a(href: '/privacy', classes: 'text-gray-400 hover:text-white transition-colors', [text('Privacy Policy')]),
           ])

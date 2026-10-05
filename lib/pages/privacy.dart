@@ -99,7 +99,9 @@ class Privacy extends StatelessComponent {
               _section(
                 title: '10. Contact Us',
                 content: [
-                  p([text('If you have any questions about this Privacy Policy, your data rights, or our practices, please contact the Taukeet open-source maintainers via our official repository or contact email.')])
+                  p([text('If you have any questions about this Privacy Policy, your data rights, or our practices, please contact us at ')]),
+                  a(href: 'mailto:support@taukeet.org', classes: 'text-taukeet-primary hover:underline', [text('support@taukeet.org')]),
+                  text('.'),
                 ]
               ),
             ])

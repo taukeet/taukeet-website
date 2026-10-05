@@ -74,7 +74,9 @@ class Terms extends StatelessComponent {
               _section(
                 title: '8. Contact Us',
                 content: [
-                  p([text('If you have any questions about these Terms, please contact us.')])
+                  p([text('If you have any questions about these Terms, please contact us at ')]),
+                  a(href: 'mailto:support@taukeet.org', classes: 'text-taukeet-primary hover:underline', [text('support@taukeet.org')]),
+                  text('.'),
                 ]
               ),
             ])
