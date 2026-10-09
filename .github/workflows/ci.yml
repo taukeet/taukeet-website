@@ -1,0 +1,30 @@
+name: Website checks
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.1'
+          channel: stable
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: npm ci
+      - run: npm run build
+      - run: dart pub global activate jaspr_cli 0.23.5
+      - run: dart pub global run jaspr_cli:jaspr build
+      - name: Verify generated policy and deletion pages
+        run: |
+          test -s build/jaspr/privacy/index.html
+          test -s build/jaspr/terms/index.html
+          test -s build/jaspr/delete-account/index.html

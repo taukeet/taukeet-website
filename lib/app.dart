@@ -3,6 +3,7 @@ import 'package:jaspr_router/jaspr_router.dart';
 import 'pages/home.dart';
 import 'pages/privacy.dart';
 import 'pages/terms.dart';
+import 'pages/delete_account.dart';
 
 // The main component of your application.
 class App extends StatelessComponent {
@@ -12,6 +13,11 @@ class App extends StatelessComponent {
   Component build(BuildContext context) {
     return Router(
       routes: [
+        Route(
+          path: '/delete-account',
+          title: 'Delete account - Taukeet',
+          builder: (context, state) => const DeleteAccount(),
+        ),
         Route(
           path: '/',
           title: 'Taukeet - Global Mosque Database',

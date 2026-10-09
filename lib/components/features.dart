@@ -9,12 +9,12 @@ class FeaturesSection extends StatelessComponent {
     return section(id: 'mission', classes: 'py-20 bg-white', [
       div(classes: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8', [
         div(classes: 'text-center max-w-3xl mx-auto', [
-          h2(classes: 'text-base text-taukeet-primary font-semibold tracking-wide uppercase', [text('Our Mission')]),
+          h2(classes: 'text-base text-taukeet-primary font-semibold tracking-wide uppercase', [Component.text('Our Mission')]),
           p(classes: 'mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl', [
-            text('Built by the Ummah, for the Ummah')
+            Component.text('Built by the Ummah, for the Ummah')
           ]),
           p(classes: 'mt-4 max-w-2xl text-xl text-gray-500 mx-auto', [
-            text('We are building the first independent, crowdsourced platform focused exclusively on accurate mosque locations and prayer times.')
+            Component.text('We are building the first independent, crowdsourced platform focused exclusively on accurate mosque locations and prayer times.')
           ])
         ]),
         
@@ -60,10 +60,10 @@ class _FeatureCard extends StatelessComponent {
   Component build(BuildContext context) {
     return div(classes: 'flex flex-col items-center text-center p-6 bg-taukeet-light-bg rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow', [
       div(classes: 'flex items-center justify-center h-16 w-16 rounded-full bg-taukeet-secondary text-3xl mb-6 shadow-sm', [
-        text(icon)
+        Component.text(icon)
       ]),
-      h3(classes: 'text-xl font-bold text-gray-900 mb-3', [text(title)]),
-      p(classes: 'text-gray-600 leading-relaxed', [text(description)])
+      h3(classes: 'text-xl font-bold text-gray-900 mb-3', [Component.text(title)]),
+      p(classes: 'text-gray-600 leading-relaxed', [Component.text(description)])
     ]);
   }
 }
