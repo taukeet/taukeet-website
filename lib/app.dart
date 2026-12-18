@@ -1,6 +1,7 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 import 'pages/home.dart';
+import 'pages/data_sources.dart';
 import 'pages/privacy.dart';
 import 'pages/terms.dart';
 import 'pages/delete_account.dart';
@@ -27,6 +28,11 @@ class App extends StatelessComponent {
           path: '/privacy',
           title: 'Privacy Policy - Taukeet',
           builder: (context, state) => const Privacy(),
+        ),
+        Route(
+          path: '/data-sources',
+          title: 'Data Sources - Taukeet',
+          builder: (context, state) => const DataSources(),
         ),
         Route(
           path: '/terms',

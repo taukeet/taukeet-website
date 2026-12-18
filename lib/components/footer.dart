@@ -39,6 +39,9 @@ class Footer extends StatelessComponent {
             a(href: '/delete-account', classes: 'text-gray-400 hover:text-white transition-colors', [
               Component.text('Delete account'),
             ]),
+            a(href: '/data-sources', classes: 'text-gray-400 hover:text-white transition-colors', [
+              Component.text('Data Sources'),
+            ]),
             a(href: '/privacy', classes: 'text-gray-400 hover:text-white transition-colors', [Component.text('Privacy Policy')]),
           ]),
         ]),
