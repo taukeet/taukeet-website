@@ -46,9 +46,8 @@ class Footer extends StatelessComponent {
           ]),
         ]),
 
-        div(classes: 'mt-8 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center', [
+        div(classes: 'mt-8 border-t border-gray-800 pt-8 text-center md:text-left', [
           p(classes: 'text-base text-gray-500', [Component.text('© $currentYear Taukeet. All rights reserved.')]),
-          p(classes: 'text-sm text-gray-600 mt-2 md:mt-0', [Component.text('Built with Jaspr & Tailwind CSS')]),
         ]),
       ]),
     ]);
