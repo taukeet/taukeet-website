@@ -1,8 +1,11 @@
 name: Website checks
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main, master]
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -25,6 +28,86 @@ jobs:
       - run: dart pub global run jaspr_cli:jaspr build
       - name: Verify generated policy and deletion pages
         run: |
+          test -s build/jaspr/index.html
           test -s build/jaspr/privacy/index.html
           test -s build/jaspr/terms/index.html
           test -s build/jaspr/delete-account/index.html
+
+      - name: Package tested static website
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        run: |
+          tar --exclude='./.dart_tool' --exclude='./.build.manifest' --exclude='./styles.tw.css' \
+            -czf "$RUNNER_TEMP/taukeet-website.tar.gz" -C build/jaspr .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        with:
+          name: taukeet-website
+          path: ${{ runner.temp }}/taukeet-website.tar.gz
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  publish:
+    name: Publish signed ShipGo release
+    needs: verify
+    if: github.repository == 'taukeet/taukeet-website' && github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: taukeet-website-release
+      cancel-in-progress: false
+    env:
+      GH_REPO: ${{ github.repository }}
+      TAG: v0.1.${{ github.run_number }}
+      ASSET: taukeet-website.tar.gz
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: taukeet-website
+      - name: Verify pinned ShipGo v0.3.0
+        run: |
+          curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' \
+            https://github.com/f24aalam/shipgo/releases/download/v0.3.0/shipgo-linux-amd64 -o shipgo
+          echo '2bb9f5fc583466ed690db36fab91c1c91460c6a98e16876a6fb02bf35cb53c26  shipgo' | sha256sum -c -
+          chmod +x shipgo
+      - name: Sign the tested archive
+        env:
+          SHIPGO_SIGNING_SEED: ${{ secrets.SHIPGO_SIGNING_SEED }}
+        run: |
+          if [[ -z "$SHIPGO_SIGNING_SEED" ]]; then
+            echo "::error::Configure the repository's SHIPGO_SIGNING_SEED."
+            exit 1
+          fi
+          export SHIPGO_SIGNING_SEED="$(printf '%s' "$SHIPGO_SIGNING_SEED" | tr -d '\r\n')"
+          ./shipgo sign "$GH_REPO" "$TAG" "$ASSET"
+      - name: Publish only the current master commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GH_REPO/commits/master" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::notice::A newer commit is on master. Skipping this release."
+            exit 0
+          fi
+          # A rerun can finish a draft but must never replace a published release.
+          if draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$draft" != "true" ]]; then
+              echo "::notice::Release already published. No changes made."
+              exit 0
+            fi
+            target=$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)
+            test "$target" = "$GITHUB_SHA"
+            gh release upload "$TAG" "$ASSET" "$ASSET.sig" --clobber
+          else
+            gh release create "$TAG" "$ASSET" "$ASSET.sig" --target "$GITHUB_SHA" \
+              --title "Taukeet Website $TAG" --notes "Built from $GITHUB_SHA." --draft
+          fi
+          # Publish only after both signed assets are present.
+          head=$(gh api "repos/$GH_REPO/commits/master" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::notice::A newer commit is on master. Leaving this release as a draft."
+            exit 0
+          fi
+          gh release edit "$TAG" --draft=false --latest
